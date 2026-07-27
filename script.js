@@ -157,6 +157,14 @@ const reviewData = [
         date: 'May 2026',
         text: 'The team did a great job and communication was excellentil A group of young adults starting a business and would encourage you to look at this team for your future exterior window cleaning needs!',
         keywords: []//dont have anything
+    },
+    {
+        name: 'Robert B.',
+        rating: 5,
+        service: 'Residential Cleaning',//either residential or commercial or maintenance 
+        date: 'July 2026',
+        text: 'Liam and his crew did a fantastic job! Would recommend. Very friendly, professional, and prompt.',
+        keywords: []//dont have anything
     }
 ];
 
