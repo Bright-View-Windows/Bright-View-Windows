@@ -165,7 +165,15 @@ const reviewData = [
         date: 'July 2026',
         text: 'Liam and his crew did a fantastic job! Would recommend. Very friendly, professional, and prompt.',
         keywords: []//dont have anything
-    }
+    },
+    {
+        name: 'Daniel M.',
+        rating: 5,
+        service: 'Residential Cleaning',//either residential or commercial or maintenance 
+        date: 'July 2026',
+        text: 'Liam and his team did a great job. they were attentive and our windows look great. Would recommend them and will use them again',
+        keywords: []//dont have anything
+    },
 ];
 
 const reviewsGrid = document.getElementById('reviews-grid');
