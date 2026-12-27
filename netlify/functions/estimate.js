@@ -35,7 +35,7 @@ exports.handler = async (event) => {
         };
     }
 
-    const { name, email, phone, address, details } = payload;
+    const { name, email, phone, address, details, heardAbout } = payload;
 
     if (!name || !email || !phone || !address) {
         return {
@@ -68,6 +68,7 @@ exports.handler = async (event) => {
 Email: ${email}
 Phone: ${phone}
 Address: ${address}
+Heard about us: ${heardAbout || 'Not given'}
 
 About Property:
 ${details || 'No extra details provided.'}`

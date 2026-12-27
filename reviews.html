@@ -5,7 +5,10 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bright View Window</title>
+    <meta name="color-scheme" content="only light">
+    <title>Reviews | Bright View Window Washing</title>
+    <meta name="description" content="Read what local customers say about Bright View Window Washing.">
+    <link rel="icon" type="image/png" href="img/logo.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="style.css">
     <style>
@@ -20,6 +23,10 @@
 <body>
     <section id="header">
         <img src="img/logo.png" class="logo" alt="Bright View Window Washing logo">
+        <nav class="header-actions" aria-label="Quick contact">
+            <a class="header-call" href="tel:920-248-0843" aria-label="Call 920-248-0843"><i class="fas fa-phone"></i><span>920-248-0843</span></a>
+            <a class="header-estimate" href="contact.html">Free Estimate</a>
+        </nav>
 
         <div>
             <ul id="navbar">
@@ -38,11 +45,11 @@
     <section id="page-header" class="reviews-header">
         <div class="reviews-intro">
             <h1>Customer Reviews</h1>
-            <p>Browse sample reviews, search by name or star rating, and use this page as a simple template for adding more testimonials later.</p>
+            <p>Real words from local homeowners who trusted us with their windows.</p>
             <div class="reviews-stats" aria-label="Review highlights">
-                <span class="reviews-stat">Search by name</span>
-                <span class="reviews-stat">Filter by stars</span>
-                <span class="reviews-stat">Match related words</span>
+                <span class="reviews-stat"><i class="fas fa-star"></i> 5-star rated</span>
+                <span class="reviews-stat"><i class="fas fa-location-dot"></i> Local customers</span>
+                <span class="reviews-stat"><i class="fas fa-house"></i> Homes and businesses</span>
             </div>
         </div>
     </section>
@@ -72,6 +79,12 @@
 
         <div class="reviews-grid" id="reviews-grid" aria-live="polite"></div>
         <p id="reviews-empty" class="reviews-empty" hidden>No reviews match that search yet. Try a different name, star rating, or keyword.</p>
+
+        <div class="review-cta reveal-on-scroll">
+            <h4>Had Bright View out to your place?</h4>
+            <p>We would love to hear how it went. Reviews help other neighbors find us.</p>
+            <a href="https://www.facebook.com/profile.php?id=61567373923346" target="_blank" rel="noopener" class="normal"><i class="fab fa-facebook-f"></i> Leave a review on Facebook</a>
+        </div>
     </section>
 
     <template id="review-card-template">
@@ -89,11 +102,23 @@
         </article>
     </template>
 
+    <section class="cta-band">
+        <div class="cta-band-inner reveal-on-scroll">
+            <h2>Ready for brighter windows?</h2>
+            <p>Free estimates, Monday to Friday, 3–6 PM.</p>
+            <div class="cta-band-actions">
+                <a href="contact.html" class="normal">Get a free estimate</a>
+                <a href="tel:920-248-0843" class="cta-ghost"><i class="fas fa-phone"></i> 920-248-0843</a>
+            </div>
+        </div>
+    </section>
+
     <footer class="section-p1">
         <div class="col">
             <a href="index.html" class="footer-logo-link"><img class="logo" src="img/logo.png" alt="Bright View Window Washing logo"></a>
             <h4>Contact</h4>
-            <p><strong>Email: </strong>brightviewwindows253@gmail.com</p>
+            <p><strong>Email: </strong><a href="mailto:brightviewwindows253@gmail.com">brightviewwindows253@gmail.com</a></p>
+            <p><strong>Phone: </strong><a href="tel:920-248-0843">920-248-0843</a></p>
             <p><strong>Location: </strong>Serving your local area with premium window care.</p>
             <div class="follow">
                 <h4>Follow us</h4>
@@ -130,6 +155,8 @@
             <p>© 2026, Bright View Window Washing. All rights reserved.</p>
         </div>
     </footer>
+    <a class="cc-band" href="https://crimsoncreations.dev" target="_blank" rel="noopener"><img src="img/crimson-dragon.png" alt="" width="36" height="36"><span>Website by <strong>Crimson Creations</strong></span></a>
+
 
     <script src="script.js?v=3"></script>
 </body>

@@ -108,6 +108,7 @@ if (estimateForm) {
             const phone = String(formData.get('phone') || '').trim();
             const address = String(formData.get('address') || '').trim();
             const details = String(formData.get('details') || '').trim();
+            const heardAbout = String(formData.get('heard_about') || '').trim();
 
             if (estimateStatus) {
                 estimateStatus.textContent = 'Sending request...';
@@ -125,7 +126,8 @@ if (estimateForm) {
                         email,
                         phone,
                         address,
-                        details
+                        details,
+                        heardAbout
                     })
                 });
 
@@ -155,7 +157,7 @@ const reviewData = [
         rating: 5,
         service: 'Residential Cleaning',//either residential or commercial or maintenance 
         date: 'May 2026',
-        text: 'The team did a great job and communication was excellentil A group of young adults starting a business and would encourage you to look at this team for your future exterior window cleaning needs!',
+        text: 'The team did a great job and communication was excellent! A group of young adults starting a business and would encourage you to look at this team for your future exterior window cleaning needs!',
         keywords: []//dont have anything
     },
     {
@@ -282,3 +284,30 @@ if (reviewsGrid && reviewTemplate) {
     reviewSearch?.addEventListener('input', filterReviews);
     reviewRating?.addEventListener('change', filterReviews);
 }
+
+
+// Home page: show the newest reviews from reviewData
+const homeReviewsGrid = document.getElementById('home-reviews-grid');
+
+if (homeReviewsGrid) {
+    reviewData.slice(0, 3).forEach((review, index) => {
+        const card = document.createElement('article');
+        card.className = 'home-review reveal-on-scroll';
+        card.style.setProperty('--reveal-delay', `${index * 90}ms`);
+        card.innerHTML = '<div class="home-review-stars"></div><p class="home-review-text"></p><div class="home-review-name"></div><div class="home-review-meta"></div>';
+        const stars = card.querySelector('.home-review-stars');
+        stars.innerHTML = buildStars(review.rating);
+        stars.setAttribute('aria-label', `${review.rating} out of 5 stars`);
+        card.querySelector('.home-review-text').textContent = `“${review.text}”`;
+        card.querySelector('.home-review-name').textContent = review.name;
+        card.querySelector('.home-review-meta').textContent = `${review.service}, ${review.date}`;
+        homeReviewsGrid.appendChild(card);
+        observer.observe(card);
+    });
+}
+
+
+// Solid header once the page scrolls
+const updateScrolledHeader = () => document.body.classList.toggle('is-scrolled', window.scrollY > 12);
+window.addEventListener('scroll', updateScrolledHeader, { passive: true });
+updateScrolledHeader();
