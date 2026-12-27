@@ -4172,3 +4172,93 @@ body.is-scrolled.nav-open #header {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
 }
+
+/* Logos: show the whole logo instead of a cropped circle */
+#header .logo {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    border-radius: 16px;
+    padding: 4px;
+    background: #fff !important;
+    box-shadow: 0 6px 18px rgba(16, 42, 63, 0.12) !important;
+}
+
+@media (max-width: 700px) {
+    #header .logo {
+        width: 52px;
+        height: 52px;
+    }
+}
+
+/* Footer top: bigger logo, tighter contact lines, real Facebook button */
+footer .footer-logo-link {
+    display: inline-block;
+    margin-bottom: 18px;
+}
+
+footer .footer-logo-link .logo,
+footer.section-p1 .footer-logo-link .logo {
+    width: auto !important;
+    height: 96px !important;
+    max-width: none;
+    object-fit: contain;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+footer .col h4 {
+    margin: 0 0 14px !important;
+}
+
+footer .col p,
+footer.section-p1 .col p {
+    margin: 0 0 8px !important;
+    line-height: 1.55 !important;
+    font-size: 15px;
+}
+
+footer .follow .icon {
+    display: flex;
+    gap: 10px;
+}
+
+footer .follow .icon i {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--brand-soft);
+    border: 1px solid rgba(14, 125, 187, 0.16);
+    color: var(--brand-primary);
+    font-size: 17px;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease;
+}
+
+footer .follow .icon i:hover {
+    background: var(--brand-primary);
+    color: #fff;
+}
+
+footer h4,
+footer .col h4 {
+    padding-bottom: 0 !important;
+    margin: 0 0 12px !important;
+}
+
+/* The logo image has an off-white background; blend it into the white footer */
+footer .footer-logo-link .logo {
+    mix-blend-mode: multiply;
+}
+
+/* Push the logo's light-gray background to pure white so no box shows */
+footer .footer-logo-link .logo {
+    filter: brightness(1.08) contrast(1.08);
+}
+
+footer .footer-logo-link {
+    margin-bottom: 4px;
+}
